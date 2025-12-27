@@ -1,0 +1,35 @@
+ALGORITHM CountSentenceStats
+
+
+VAR
+    ch : CHARACTER
+    charCount, wordCount, vowelCount : INTEGER
+
+BEGIN
+    charCount = 0
+    wordCount = 1        
+    vowelCount= 0
+
+    READ ch
+    WHILE ch ≠ '.' DO
+        charCount = charCount + 1
+
+        IF ch = ' ' THEN
+            wordCount = wordCount + 1
+        ENDIF
+
+        IF ch = 'a' OR ch = 'e' OR ch = 'i' OR ch = 'o' OR ch = 'u' OR
+           ch = 'A' OR ch = 'E' OR ch = 'I' OR ch = 'O' OR ch = 'U' THEN
+            vowelCount = vowelCount + 1
+        ENDIF
+
+        READ ch
+    ENDWHILE
+
+    charCount =charCount + 1     
+
+    DISPLAY "Length of the sentence: ", charCount
+    DISPLAY "Number of words: ", wordCount
+    DISPLAY "Number of vowels: ", vowelCount
+
+END
